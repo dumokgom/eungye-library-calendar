@@ -10,6 +10,9 @@
 | https://dumokgom.github.io/eungye-library-calendar/calendar/ | 대출반납일력표 (도서관 태블릿용) |
 | https://dumokgom.github.io/eungye-library-calendar/calendar/#admin | 일력표 관리: 대출 기간, 휴관일, PIN (PIN 필요) |
 
+> 홈페이지 화면 구성은 공식 작은도서관 홈페이지(https://knu.nl.go.kr/741838)를 참고했어요. 책 검색, 대출현황, 희망도서, 도서예약, 나의도서관은 공식 사이트로 연결됩니다 (PLAN.md 15장).
+> 새 책 표지는 관리 화면에서 ISBN으로 찾아요. 국립중앙도서관 API 키를 Apps Script 스크립트 속성 `NL_API_KEY`에 넣어야 합니다 ([설정방법](apps-script/설정방법.md)).
+
 > 도서관 태블릿에 저장된 일력표 주소는 `…/calendar/`로 바꿔 주세요.
 > 일력표 아래 **홈페이지** 버튼으로 홈페이지에 가면, 2분 동안 아무도 만지지 않을 때 일력표로 돌아옵니다. 전체 화면이었다면 화면을 한 번 누르면 다시 전체 화면이 됩니다.
 
@@ -28,7 +31,7 @@
 | `index.html` | 홈페이지 · 봉사자 화면 · 홈페이지 관리 |
 | `calendar/index.html` | 일력표 · 일력표 관리 |
 | `assets/mascot.png` | 마스코트 그림 |
-| `assets/library.js` | 오늘 여는지·이번 주 여는 날 계산 (홈페이지와 일력표가 함께 씀) |
+| `assets/library.js` | 오늘 여는지, 이번 주·이번 달 여는 날 계산 (홈페이지와 일력표가 함께 씀) |
 | `apps-script/Code.gs` | 구글 시트에 붙여 넣는 저장 서버 코드 (홈페이지와 일력표가 함께 씀) |
 | `apps-script/설정방법.md` | 구글 시트·웹 앱 설정 안내 |
 

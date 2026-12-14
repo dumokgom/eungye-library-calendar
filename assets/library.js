@@ -2,7 +2,7 @@
  * 은계파크자이 작은도서관 — 홈페이지와 일력표가 함께 쓰는 계산 코드
  * - 서울 시간, 날짜 계산
  * - "오늘 여는지" 문패 판단 (PLAN.md 6장)
- * - 이번 주 여는 날 7칸
+ * - 이번 주 여는 날 7칸, 이번 달 달력, 다가오는 여는 날
  * 화면에 그리는 일은 각 페이지가 해요. 여기에는 계산만 있어요.
  */
 (function () {
@@ -123,5 +123,41 @@
     return out;
   }
 
-  window.EungyeLib = { WD, pad, seoulNow, toUTC, addDays, wday, diffDays, hm, hShort, slotShort, mdw, dayName, clock, stampText, closedReason, slotsOn, nextOpening, nextText, status, week };
+  /** 그날 아직 살아 있는 일정. 오늘은 문패 판단 3번처럼, 봉사자가 버튼을 누른 뒤에 시작하는 일정만 남겨요. */
+  function liveSlots(settings, date, now) {
+    const live = homeOf(settings).live;
+    const liveAt = date === now.date && live && live.date === now.date ? clock(live.updatedAt) : "";
+    return slotsOn(settings, date).filter((s) => !liveAt || s.start > liveAt);
+  }
+
+  /** 이번 달 달력 (PLAN.md 15장): { year, month, lead, days: [{ date, day, wd, isToday, reason, slots, kind, label }] }
+   *  lead = 1일 앞 빈칸 수(일요일 시작). kind: open | closed | none */
+  function month(settings, now) {
+    const [y, m] = now.date.split("-").map(Number);
+    const first = `${y}-${pad(m)}-01`;
+    const days = [];
+    for (let date = first; date.slice(0, 7) === first.slice(0, 7); date = addDays(date, 1)) {
+      const reason = closedReason(settings, date);
+      const slots = reason ? [] : liveSlots(settings, date, now);
+      // 오늘 봉사자가 "열었어요"를 눌러 지금 열려 있으면 여는 날로 보여요.
+      const liveOpen = date === now.date && status(settings, now).kind === "open";
+      days.push({
+        date, day: String(toUTC(date).getUTCDate()), wd: WD[wday(date)], isToday: date === now.date, reason, slots,
+        kind: reason ? "closed" : slots.length || liveOpen ? "open" : "none",
+        label: `${mdw(date)} ${reason || (slots.length ? slots.map((s) => `${s.start}–${s.end}`).join(", ") + " 열어요" : "여는 일정 없음")}${date === now.date ? " (오늘)" : ""}`,
+      });
+    }
+    return { year: y, month: m, lead: wday(first), days };
+  }
+
+  /** 다가오는 여는 일정 n개 (오늘 아직 끝나지 않은 일정 포함, 휴관일 제외) */
+  function upcoming(settings, now, n) {
+    const today = liveSlots(settings, now.date, now);
+    return scheduleOf(settings)
+      .filter((s) => !closedReason(settings, s.date) && (s.date > now.date || (s.date === now.date && s.end > now.time && today.includes(s))))
+      .sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start))
+      .slice(0, n);
+  }
+
+  window.EungyeLib = { WD, pad, seoulNow, toUTC, addDays, wday, diffDays, hm, hShort, slotShort, mdw, dayName, clock, stampText, closedReason, slotsOn, nextOpening, nextText, status, week, month, upcoming };
 })();

@@ -7,13 +7,16 @@
  *
  * - GET  : 현재 설정을 JSON으로 돌려줍니다. (누구나, 로그인 불필요)
  * - POST : PIN을 서버에서 확인한 뒤 설정을 저장합니다.
- *          { action: "verify" | "save" | "changePin" | "live" | "home", pin, ... }
+ *          { action: "verify" | "save" | "changePin" | "live" | "home" | "isbn", pin, ... }
  *          - live : 봉사자의 "열었어요/닫았어요" 버튼. { state, until } → home.live 만 바꿉니다.
  *          - home : 홈페이지 관리. 항목 하나씩 바꿔서 동시에 고쳐도 서로 지우지 않습니다.
  *                   { op: "add" | "remove", list: "schedule"|"notices"|"books"|"programs", item }
  *                   { op: "set", field: "volunteer"|"loanLimit", value }
+ *          - isbn : 새 책 ISBN으로 국립중앙도서관 서지정보 API에서 제목·지은이·표지를 찾습니다. { isbn }
+ *                   API 키는 스크립트 속성 NL_API_KEY에만 둡니다. (홈페이지 코드에는 넣지 않아요)
  *
  * 서버 버전 2부터 홈페이지 내용(home: 일정, 공지, 새 책, 프로그램, 봉사자 모집)을 함께 저장합니다.
+ * 서버 버전 3부터 새 책에 ISBN과 표지 주소를 저장하고, ISBN 찾기(isbn)를 지원합니다.
  *
  * 설정은 이 스크립트가 붙어 있는 구글 시트의 '설정' 탭 A1 칸에 JSON으로 저장됩니다.
  * PIN은 스크립트 속성(PIN_HASH)에 해시로만 저장되며, 처음에는 1234 입니다.
@@ -24,7 +27,7 @@ const DEFAULT_PIN = '1234';
 const SALT = 'eungye-lib:';
 const MAX_FAILS = 10;          // 10분 동안 PIN 10번 틀리면 잠시 차단
 const FAIL_WINDOW_SEC = 600;
-const SERVER_VERSION = 2;      // 홈페이지(home) 저장을 지원하는 버전
+const SERVER_VERSION = 3;      // 3: 새 책 ISBN 찾기와 표지 (2: 홈페이지 home 저장)
 const TZ = 'Asia/Seoul';
 
 const DEFAULT_SETTINGS = {
@@ -92,6 +95,7 @@ function doPost(e) {
   }
 
   if (body.action === 'verify') return json({ ok: true });
+  if (body.action === 'isbn') return json(lookupIsbn(body.isbn));
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -216,7 +220,7 @@ const HOME_LISTS = {
   } },
   books: { max: 30, clean: function (x) {
     const title = str(x && x.title, 60);
-    return title ? { title: title, author: str(x.author, 40) } : null;
+    return title ? { title: title, author: str(x.author, 40), isbn: cleanIsbn(x.isbn), cover: cleanCover(x.cover) } : null;
   } },
   programs: { max: 20, clean: function (x) {
     const title = str(x && x.title, 60);
@@ -293,3 +297,49 @@ function sanitize(s) {
   return { loanDays: loanDays, closedWeekdays: closedWeekdays, closedDates: closedDates, override: override, home: sanitizeHome(s.home) };
 }
 
+
+/* ---------------- 새 책 ISBN 찾기 (국립중앙도서관 서지정보 API) ---------------- */
+
+/** ISBN 10자리 또는 13자리만 받습니다. 하이픈과 띄어쓰기는 지웁니다. */
+function cleanIsbn(v) {
+  const s = String(v == null ? '' : v).replace(/[\s-]/g, '').toUpperCase();
+  return /^(\d{9}[\dX]|\d{13})$/.test(s) ? s : '';
+}
+
+/** 표지 주소는 국립중앙도서관(nl.go.kr) 주소만, https로 저장합니다. */
+function cleanCover(v) {
+  const s = str(v, 400).replace(/^http:\/\//i, 'https://');
+  return /^https:\/\/([a-z0-9-]+\.)*nl\.go\.kr\/[^\s"'<>]+$/i.test(s) ? s : '';
+}
+
+/** ISBN-10은 978을 붙인 13자리로 바꿉니다 (서지정보 DB는 13자리로 찾습니다). */
+function isbn13(isbn) {
+  if (isbn.length === 13) return isbn;
+  const core = '978' + isbn.slice(0, 9);
+  let sum = 0;
+  for (let i = 0; i < 12; i++) sum += Number(core[i]) * (i % 2 ? 3 : 1);
+  return core + ((10 - sum % 10) % 10);
+}
+
+/** 서지정보 API로 책 한 권을 찾습니다. 키는 응답에 넣지 않습니다. */
+function lookupIsbn(raw) {
+  const isbn = cleanIsbn(raw);
+  if (!isbn) return { ok: false, error: 'bad_isbn' };
+  const key = PropertiesService.getScriptProperties().getProperty('NL_API_KEY');
+  if (!key) return { ok: false, error: 'no_key' };
+  const url = 'https://www.nl.go.kr/seoji/SearchApi.do?cert_key=' + encodeURIComponent(key) +
+    '&result_style=json&page_no=1&page_size=1&isbn=' + isbn13(isbn);
+  let data;
+  try {
+    const res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+    if (res.getResponseCode() !== 200) return { ok: false, error: 'lookup_failed' };
+    data = JSON.parse(res.getContentText());
+  } catch (err) {
+    return { ok: false, error: 'lookup_failed' };
+  }
+  // 키가 틀리면 docs 없이 오류 내용만 옵니다. 책이 없을 때(docs 빈 목록)와 구분합니다.
+  if (!data || !Array.isArray(data.docs)) return { ok: false, error: 'bad_answer' };
+  const doc = data.docs[0];
+  if (!doc || !str(doc.TITLE, 60)) return { ok: false, error: 'not_found' };
+  return { ok: true, version: SERVER_VERSION, book: { title: str(doc.TITLE, 60), author: str(doc.AUTHOR, 40), isbn: isbn, cover: cleanCover(doc.TITLE_URL) } };
+}

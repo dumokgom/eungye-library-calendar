@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>은계파크자이 작은도서관</title>
-<meta name="description" content="은계파크자이 작은도서관 — 오늘 여는지, 이번 주 여는 날, 공지사항과 새로 들어온 책">
+<meta name="description" content="은계파크자이 작은도서관 — 오늘 여는지, 이번 달 여는 날, 책 찾기, 공지사항과 새로 들어온 책">
 <link rel="icon" href="assets/mascot.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
@@ -51,47 +51,57 @@ body { margin: 0; min-height: 100dvh; color: var(--ink); font: 16px/1.6 var(--bo
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 a { color: inherit; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 48px; }
-h2 { margin: 0 0 14px; font: 400 clamp(24px, 3vw, 32px)/1.2 var(--display); }
-/* 섹션 제목 앞 동그란 스티커 — 섹션마다 색이 달라요 */
-.home h2 { display: flex; align-items: center; gap: 10px; }
-.home h2::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--dot, var(--sun));
-  box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--dot, var(--sun)); margin-left: 6px; }
-.home section { margin-top: 40px; }
 .empty { color: var(--muted); margin: 0; }
 .offline { margin: 12px 0 0; padding: 8px 12px; border-radius: 10px; background: #fff1e8; color: var(--orange-deep); font-size: 14px; }
+h2 { margin: 0 0 14px; font: 400 clamp(22px, 2.2vw, 26px)/1.2 var(--display); }
 
-/* ---------- 문패 ---------- */
-.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: end;
-  margin-top: 16px; padding: 20px clamp(16px, 3vw, 36px) 28px; border-radius: 32px; overflow: hidden;
-  background:
-    radial-gradient(ellipse 120px 40px at 88% 12%, #fff 98%, transparent) ,
-    radial-gradient(ellipse 90px 30px at 80% 16%, #fff 98%, transparent),
-    radial-gradient(ellipse 140px 44px at 18% 96%, #fff9 98%, transparent),
-    var(--cloud);
-  border: 3px solid var(--cloud-line); }
-.lib { grid-column: 1 / -1; margin: 0; font: 400 clamp(21px, 2.6vw, 30px) var(--display); display: flex; align-items: center; gap: 8px; }
-.lib::before { content: ""; width: 26px; height: 26px; flex: none; border-radius: 8px; background: var(--sun);
-  box-shadow: inset 0 -4px 0 #0000001a; transform: rotate(-8deg); }
-.mascot { grid-column: 2; grid-row: 2; width: clamp(150px, 26vw, 330px); height: auto; align-self: center; }
-.hanger { position: relative; padding-top: 52px; max-width: 620px; }
-.string { position: absolute; top: 6px; left: 0; width: 100%; height: 52px; overflow: visible; }
+/* ---------- 머리 + 메뉴 띠 (공식 사이트 구성 참고, PLAN.md 15장) ---------- */
+.top { background: #fff; border-bottom: 2px solid var(--line); }
+.top-in { max-width: 1240px; margin: auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; margin: 0; text-decoration: none; font: 400 clamp(20px, 2.4vw, 27px) var(--display); }
+.brand img { width: 60px; height: auto; flex: none; }
+.top-links { display: flex; gap: 6px; font-size: 14px; }
+.top-links a { padding: 6px 10px; border-radius: 999px; color: var(--muted); text-decoration: none; }
+.top-links a:hover { background: var(--cloud); color: var(--ink); }
+.menu { background: var(--cloud); border-bottom: 3px solid var(--cloud-line); }
+.menu ul { max-width: 1240px; margin: auto; padding: 0 8px; list-style: none; display: flex; flex-wrap: wrap; }
+.menu a { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 18px; text-decoration: none; font: 400 19px var(--display); white-space: nowrap; border-radius: 12px; }
+.menu a:hover { background: #fff9; }
+.menu svg { width: 24px; height: 24px; flex: none; }
+.ext::after { content: "↗"; font: 13px var(--body); color: var(--muted); margin-left: -3px; }
+
+/* ---------- 카드 격자 ---------- */
+.wrap { max-width: 1240px; margin: 0 auto; padding: 20px 16px 32px; }
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: stretch; }
+.card { min-width: 0; padding: 18px 20px 20px; background: #fff; border: 2px solid var(--line); border-radius: 26px; box-shadow: 0 5px 0 var(--line); }
+.card h2 { display: flex; align-items: center; gap: 10px; }
+.card h2::before { content: ""; flex: none; width: 14px; height: 14px; margin-left: 4px; border-radius: 50%; background: var(--dot, var(--sun));
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--dot, var(--sun)); }
+.span-7 { grid-column: span 7; } .span-5 { grid-column: span 5; } .span-8 { grid-column: span 8; }
+.span-4 { grid-column: span 4; } .span-6 { grid-column: span 6; } .span-12 { grid-column: span 12; }
+.row1 { align-self: stretch; }
+
+/* 문패 카드 */
+.hero { position: relative; overflow: hidden; padding: 12px clamp(16px, 2.4vw, 28px) 24px; border-color: var(--cloud-line); box-shadow: 0 5px 0 var(--cloud-line);
+  background: radial-gradient(ellipse 120px 40px at 88% 10%, #fff 98%, transparent), radial-gradient(ellipse 140px 44px at 12% 98%, #fff9 98%, transparent), var(--cloud); }
+.hero .mascot { position: absolute; right: 6px; bottom: 4px; width: min(30%, 220px); height: auto; pointer-events: none; }
+.hanger { position: relative; z-index: 1; padding-top: 48px; max-width: 70%; }
+.string { position: absolute; top: 6px; left: 0; width: 100%; height: 48px; overflow: visible; }
 .nail { position: absolute; top: 0; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #8a7a62; }
-.sign { position: relative; padding: 24px clamp(22px, 4vw, 44px) 22px; border-radius: 26px; color: #fff;
-  background: var(--leaf); box-shadow: inset 0 0 0 5px #ffffff38, 0 10px 0 var(--leaf-deep);
+.sign { position: relative; padding: 20px clamp(18px, 2.6vw, 30px) 18px; border-radius: 24px; color: #fff;
+  background: var(--leaf); box-shadow: inset 0 0 0 5px #ffffff38, 0 9px 0 var(--leaf-deep);
   transform: rotate(-1.5deg); transform-origin: top center; }
 .sign.swing { animation: swing 1.6s ease-out 1; }
-.sign h1 { margin: 0; font: 400 clamp(40px, 8vw, 84px)/1.08 var(--display); letter-spacing: -.01em; word-break: keep-all; }
-.sign .sub { font: 400 clamp(22px, 3.6vw, 34px)/1.3 var(--display); word-break: keep-all; overflow-wrap: anywhere; }
-.sign.closed { background: var(--orange); box-shadow: inset 0 0 0 5px #ffffff38, 0 10px 0 var(--orange-deep); }
-.sign.planned { background: var(--sky); box-shadow: inset 0 0 0 5px #ffffff38, 0 10px 0 var(--sky-deep); }
-.sign.wait { background: #6b6878; box-shadow: inset 0 0 0 5px #ffffff38, 0 10px 0 #45434f; }
+.sign h1 { margin: 0; font: 400 clamp(36px, 4.6vw, 64px)/1.08 var(--display); letter-spacing: -.01em; word-break: keep-all; }
+.sign .sub { font: 400 clamp(20px, 2.2vw, 28px)/1.3 var(--display); word-break: keep-all; overflow-wrap: anywhere; }
+.sign.closed { background: var(--orange); box-shadow: inset 0 0 0 5px #ffffff38, 0 9px 0 var(--orange-deep); }
+.sign.planned { background: var(--sky); box-shadow: inset 0 0 0 5px #ffffff38, 0 9px 0 var(--sky-deep); }
+.sign.wait { background: #6b6878; box-shadow: inset 0 0 0 5px #ffffff38, 0 9px 0 #45434f; }
 @keyframes swing { 0% { transform: rotate(5deg); } 40% { transform: rotate(-4deg); } 70% { transform: rotate(1deg); } 100% { transform: rotate(-1.5deg); } }
 @media (prefers-reduced-motion: reduce) { .sign.swing { animation: none; } }
-.note { margin: 18px 0 0; color: var(--muted); font-size: 14px; }
-.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 10px 28px; border-radius: 999px;
-  font: 400 23px var(--display); text-decoration: none; cursor: pointer; }
+.note { margin: 18px 0 0; max-width: 64%; color: var(--muted); font-size: 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; margin-top: 14px; padding: 8px 26px; border-radius: 999px;
+  font: 400 22px var(--display); text-decoration: none; cursor: pointer; position: relative; z-index: 1; }
 .btn.main { background: var(--sun); color: var(--ink); border: 3px solid #fff; box-shadow: 0 6px 0 var(--sun-deep), 0 10px 18px #c9940033;
   transition: transform .12s ease, box-shadow .12s ease; }
 .btn.main svg { width: 30px; height: 30px; flex: none; }
@@ -99,87 +109,128 @@ h2 { margin: 0 0 14px; font: 400 clamp(24px, 3vw, 32px)/1.2 var(--display); }
 .btn.main:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--sun-deep); }
 @media (prefers-reduced-motion: reduce) { .btn.main { transition: none; } }
 
-/* ---------- 이번 주 ---------- */
-.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
-.tag { text-align: center; border-radius: 18px; padding: 10px 2px 12px; background: #fff; border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line); }
-.tag .n { font: 400 26px/1 var(--display); }
-.tag .w { font-size: 13px; color: var(--muted); }
-.tag .t { margin-top: 6px; font-size: 13px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
-.tag.on { border-color: var(--mint-line); background: var(--mint); box-shadow: 0 4px 0 var(--mint-line); }
-.tag.on .t { color: var(--leaf-deep); }
-.tag.off .t { color: #66615a; font-weight: 400; }
-.tag.today { outline: 4px solid var(--sun); outline-offset: 3px; }
+/* 책 찾기 + 바로가기 */
+.find { --dot: #6fa8e0; }
+.sform { display: flex; gap: 8px; }
+.sform select, .sform input { min-height: 52px; min-width: 0; padding: 0 12px; border: 2px solid var(--cloud-line); border-radius: 14px; background: #fff; }
+.sform input { flex: 1; }
+.sform button { flex: none; min-height: 52px; padding: 0 20px; border: 0; border-radius: 14px; background: var(--sky); color: #fff; font: 400 20px var(--display); cursor: pointer; box-shadow: 0 4px 0 var(--sky-deep); }
+.sform button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sky-deep); }
+.hint { margin: 8px 2px 0; font-size: 13px; color: var(--muted); }
+.hint.err { color: var(--err); }
+.quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.quick a { display: grid; justify-items: center; align-content: center; gap: 6px; min-height: 96px; padding: 12px 4px 10px; border: 2px solid; border-radius: 18px;
+  text-decoration: none; text-align: center; font: 400 16px/1.2 var(--display); white-space: nowrap; }
+.quick li:nth-child(1) a { background: var(--mint); border-color: var(--mint-line); }
+.quick li:nth-child(2) a { background: var(--peach); border-color: var(--peach-line); }
+.quick li:nth-child(3) a { background: var(--lilac); border-color: var(--lilac-line); }
+.quick li:nth-child(4) a { background: var(--sun-soft); border-color: #f2cf5b; }
+.quick a:hover { filter: brightness(.97); }
+.quick svg { width: 34px; height: 34px; flex: none; }
+.quick-note { margin: 8px 2px 0; font-size: 13px; color: var(--muted); }
 
-/* ---------- 공지 ---------- */
-.notices { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
-.notice { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; padding: 14px 18px; background: #fff; border-radius: 20px;
-  border: 2px solid var(--peach-line); box-shadow: 0 4px 0 var(--peach-line); }
-.notice:first-child { border-color: #f2cf5b; background: var(--sun-soft); box-shadow: 0 4px 0 #f2cf5b; }
-.notice .d { font: 400 18px var(--display); color: var(--muted); }
-.notice b { display: block; overflow-wrap: anywhere; }
-.notice p { margin: 2px 0 0; color: var(--muted); font-size: 15px; white-space: pre-line; overflow-wrap: anywhere; }
+/* 새 책: 표지 */
+.books { --dot: #f5a37a; }
+.covers { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(118px, calc((100% - 5 * 14px) / 6)); gap: 14px; overflow-x: auto;
+  margin: 0; padding: 0 0 8px; list-style: none; scroll-snap-type: x mandatory; }
+.cover { scroll-snap-align: start; min-width: 0; text-align: center; }
+.cover .img { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 3 / 4.2; padding: 10px; border-radius: 6px 12px 12px 6px;
+  box-shadow: inset 8px 0 0 #0000001f, 0 6px 12px #0002; color: #fff; font: 400 17px/1.25 var(--display); word-break: keep-all; overflow-wrap: anywhere; }
+.cover .img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #fff; }
+.cover:nth-child(6n+1) .img { background: var(--sky); }
+.cover:nth-child(6n+2) .img { background: #a84a17; }
+.cover:nth-child(6n+3) .img { background: #267a40; }
+.cover:nth-child(6n+4) .img { background: #7b52a8; }
+.cover:nth-child(6n+5) .img { background: #8a6a00; }
+.cover:nth-child(6n+6) .img { background: #a84a6a; }
+.cover b { display: -webkit-box; margin-top: 8px; overflow: hidden; font-size: 14px; line-height: 1.35; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.cover small { display: block; overflow: hidden; color: var(--muted); font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
+.covers .empty { grid-column: 1 / -1; }
 
-/* ---------- 책꽂이 ---------- */
-.shelf { display: flex; align-items: flex-end; gap: 6px; overflow-x: auto; padding: 0 12px; scroll-snap-type: x mandatory;
-  border-bottom: 16px solid var(--wood); border-radius: 0 0 10px 10px; min-height: 236px; list-style: none; margin: 0;
-  background: linear-gradient(#fff0, #fff8e8); }
-.spine { flex: 0 0 auto; scroll-snap-align: start; writing-mode: vertical-rl; display: flex; justify-content: space-between; gap: 12px;
-  width: 60px; min-height: 180px; overflow: hidden; white-space: nowrap; padding: 14px 0; border-radius: 10px 10px 2px 2px;
-  color: #fff; font: 400 20px/1.15 var(--display); box-shadow: inset -6px 0 0 #0000001c; }
-.spine small { font: 14px var(--body); }
-.spine:nth-child(5n+1) { background: var(--sky); min-height: 214px; }
-.spine:nth-child(5n+2) { background: #a84a17; min-height: 190px; width: 56px; }
-.spine:nth-child(5n+3) { background: #267a40; min-height: 224px; }
-.spine:nth-child(5n+4) { background: var(--sun); color: var(--ink); min-height: 200px; width: 66px; }
-.spine:nth-child(5n+5) { background: #7b52a8; min-height: 208px; }
-.shelf .empty { writing-mode: horizontal-tb; align-self: center; }
-.shelf:has(.empty) { min-height: 0; padding: 14px 12px; }
+/* 이번 달 달력 */
+.cal { --dot: #7cc9a0; }
+.month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; text-align: center; font-size: 15px; }
+.month .h { color: var(--muted); font-size: 12px; }
+.month .h:first-child { color: var(--orange-deep); }
+.month .d { padding: 5px 0; border-radius: 10px; font-variant-numeric: tabular-nums; }
+.month .d.open { background: var(--mint); color: var(--leaf-deep); font-weight: 700; }
+.month .d.closed { color: var(--orange-deep); background: var(--peach); box-shadow: inset 0 0 0 2px var(--peach-line); }
+.month .d.today { outline: 3px solid var(--sun); outline-offset: -1px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 10px 0 8px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 11px; height: 11px; margin-right: 4px; border-radius: 3px; vertical-align: -1px; }
+.upcoming { margin: 0; padding: 0; list-style: none; border-top: 2px dashed var(--line); }
+.upcoming li { display: flex; justify-content: space-between; gap: 8px; padding: 7px 2px; border-bottom: 1px dashed var(--line); font-size: 15px; }
+.upcoming b { flex: none; color: var(--leaf-deep); }
+.upcoming .empty { display: block; }
 
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; align-items: start; }
-.progs { list-style: none; margin: 0; padding: 0; }
-.prog { padding: 14px 18px; border-radius: 20px; background: var(--lilac); border: 2px solid var(--lilac-line); box-shadow: 0 4px 0 var(--lilac-line); margin-bottom: 12px; }
-.prog:nth-child(3n+2) { background: var(--mint); border-color: var(--mint-line); box-shadow: 0 4px 0 var(--mint-line); }
-.prog:nth-child(3n+3) { background: var(--peach); border-color: var(--peach-line); box-shadow: 0 4px 0 var(--peach-line); }
-.prog b { font: 400 21px var(--display); overflow-wrap: anywhere; }
-.prog span { display: block; color: var(--muted); font-size: 15px; overflow-wrap: anywhere; }
-.vol { padding: 22px; border-radius: 28px; background: var(--sun); border: 3px solid #fff; box-shadow: 0 6px 0 var(--sun-deep); }
-.vol h2::before { --dot: #fff; }
-.vol h2 { margin-bottom: 6px; }
+/* 공지 · 프로그램 · 봉사자 */
+.ntc { --dot: #f2c230; }
+.notices { margin: 0; padding: 0; list-style: none; }
+.notice { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.notice:last-child { border-bottom: 0; }
+.notice .d { font: 400 16px var(--display); color: var(--muted); }
+.notice b { display: block; font-weight: 500; overflow-wrap: anywhere; }
+.notice p { margin: 2px 0 0; color: var(--muted); font-size: 14px; white-space: pre-line; overflow-wrap: anywhere; }
+.prg { --dot: #a98be0; }
+.progs { margin: 0; padding: 0; list-style: none; }
+.prog { margin-bottom: 10px; padding: 12px 14px; border-radius: 16px; background: var(--lilac); border: 2px solid var(--lilac-line); }
+.prog:last-child { margin-bottom: 0; }
+.prog:nth-child(3n+2) { background: var(--mint); border-color: var(--mint-line); }
+.prog:nth-child(3n+3) { background: var(--peach); border-color: var(--peach-line); }
+.prog b { display: block; font: 400 19px var(--display); overflow-wrap: anywhere; }
+.prog span { display: block; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.vol { background: var(--sun); border-color: #fff; box-shadow: 0 6px 0 var(--sun-deep); --dot: #fff; }
 .vol p { margin: 0 0 8px; white-space: pre-line; overflow-wrap: anywhere; }
 .vol b { display: block; overflow-wrap: anywhere; }
-.rule { display: flex; flex-wrap: wrap; gap: 14px; }
-.rule > div { display: flex; align-items: center; gap: 12px; padding: 12px 20px 12px 12px; border-radius: 999px; background: #fff;
-  border: 2px solid var(--cloud-line); box-shadow: 0 4px 0 var(--cloud-line); white-space: nowrap; }
-.rule .big { display: grid; place-items: center; min-width: 76px; height: 76px; padding: 0 10px; border-radius: 999px; background: var(--cloud);
-  font: 400 30px/1 var(--display); color: var(--sky-deep); }
-.rule > div:last-child .big { background: var(--mint); color: var(--leaf-deep); }
-.foot { margin-top: 48px; padding-top: 16px; border-top: 2px dashed var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+/* 이용안내 */
+.info { --dot: #6fa8e0; scroll-margin-top: 12px; }
+.rule { display: flex; flex-wrap: wrap; gap: 12px; }
+.pill { display: flex; align-items: center; gap: 10px; padding: 8px 18px 8px 8px; border-radius: 999px; background: #fff; border: 2px solid var(--cloud-line);
+  box-shadow: 0 4px 0 var(--cloud-line); white-space: nowrap; text-decoration: none; }
+.pill .num { display: grid; place-items: center; min-width: 58px; height: 58px; padding: 0 10px; border-radius: 999px; background: var(--cloud); font: 400 24px/1 var(--display); color: var(--sky-deep); }
+.pill:nth-child(2) .num { background: var(--mint); color: var(--leaf-deep); }
+.pill .num svg { width: 30px; height: 30px; }
+a.pill:hover { background: var(--sun-soft); }
+.addr { display: flex; gap: 8px; margin: 16px 0 0; color: var(--muted); font-size: 15px; }
+.addr svg { flex: none; width: 20px; height: 20px; margin-top: 3px; }
+.foot { max-width: 1240px; margin: 8px auto 0; padding: 18px 16px 40px; border-top: 2px dashed var(--line); color: var(--muted); font-size: 14px;
+  display: flex; flex-wrap: wrap; gap: 8px 20px; }
 
 /* ---------- 큰 모니터 ---------- */
 @media (min-width: 1500px) {
-  body { font-size: 18px; }
-  .wrap { max-width: 1400px; }
+  body { font-size: 17px; }
+  .wrap, .top-in, .menu ul, .foot { max-width: 1440px; }
 }
 
-/* ---------- 휴대폰 ---------- */
-@media (max-width: 760px) {
-  .hero { grid-template-columns: minmax(0, 1fr); }
-  .mascot { position: absolute; grid-column: auto; grid-row: auto; right: 0; top: 48px; width: 112px; z-index: 1; }
+/* ---------- 태블릿 · 휴대폰 ---------- */
+@media (max-width: 900px) {
+  .span-7, .span-5, .span-8, .span-4, .span-6 { grid-column: span 12; }
+  .grid { gap: 16px; }
+  .hanger { max-width: 64%; }
+  .hero .mascot { width: min(34%, 240px); }
+}
+@media (max-width: 620px) {
+  .top-links { display: none; }
+  .brand img { width: 48px; }
+  .menu ul { display: grid; grid-template-columns: 1fr 1fr; padding: 4px 8px; }
+  .menu a { min-height: 46px; padding: 6px 10px; font-size: 17px; }
+  .wrap { padding: 14px 12px 24px; }
+  .card { padding: 16px 14px 18px; border-radius: 22px; }
+  .hero { padding: 8px 14px 20px; }
   .hanger { max-width: none; }
-  .tag { padding: 8px 0 10px; }
-  .tag .n { font-size: 20px; }
-  .tag .w { font-size: 12px; }
-  .tag .t { font-size: 11px; }
-  .week { gap: 4px; }
-  .two { grid-template-columns: minmax(0, 1fr); }
-  .home section { margin-top: 32px; }
-  .btn { font-size: 21px; padding: 8px 18px; }
-  .actions .btn.main { width: 100%; }
+  .hero .mascot { top: 2px; right: 2px; bottom: auto; width: 96px; }
+  .note { max-width: none; }
+  .btn { width: 100%; font-size: 21px; }
+  .sform select { width: 92px; padding: 0 6px; }
+  .sform button { padding: 0 14px; }
+  .quick { grid-template-columns: 1fr 1fr; }
+  .quick a { grid-auto-flow: column; justify-content: start; align-items: center; min-height: 58px; padding: 8px 12px; gap: 10px; }
+  .quick svg { width: 28px; height: 28px; }
+  .covers { grid-auto-columns: 112px; }
   .rule { gap: 10px; }
-  .rule > div { padding: 8px 14px 8px 8px; gap: 8px; font-size: 15px; }
-  .rule .big { min-width: 58px; height: 58px; font-size: 24px; }
-  .hero { padding: 14px 14px 22px; border-radius: 26px; }
-  .mascot { top: 44px; right: 6px; }
+  .pill { padding: 6px 14px 6px 6px; gap: 8px; font-size: 15px; }
+  .pill .num { min-width: 50px; height: 50px; font-size: 21px; }
 }
 
 /* ---------- 봉사자 · 관리자 화면 ---------- */
@@ -206,6 +257,8 @@ h2 { margin: 0 0 14px; font: 400 clamp(24px, 3vw, 32px)/1.2 var(--display); }
 .hm-pick select:last-child { min-width: 84px; }
 .go { min-height: 44px; padding: 8px 18px; border-radius: 10px; border: 0; background: var(--ink); color: #fff; cursor: pointer; font-weight: 700; }
 .go:disabled { opacity: .5; cursor: default; }
+.cover-pick { flex: none; width: 64px; }
+.cover-pick img { display: block; width: 64px; height: 88px; object-fit: cover; border-radius: 4px 8px 8px 4px; box-shadow: 0 3px 8px #0003; background: #eee; }
 .items { list-style: none; margin: 12px 0 0; padding: 0; }
 .items li { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px dashed var(--line); }
 .items li span { overflow-wrap: anywhere; min-width: 0; }
@@ -219,6 +272,7 @@ h2 { margin: 0 0 14px; font: 400 clamp(24px, 3vw, 32px)/1.2 var(--display); }
 .guide ol { padding-left: 22px; margin: 10px 0; }
 .guide li { margin: 4px 0; }
 .guide.urgent { border-color: var(--orange); background: #fff1e8; }
+.guide.behind summary { color: var(--sky-deep); }
 .gate { max-width: 380px; margin: 12vh auto 0; padding: 24px; background: #fff; border: 2px solid var(--line); border-radius: 24px; }
 .gate h1 { margin: 0 0 6px; font: 400 28px var(--display); }
 .gate p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
@@ -240,14 +294,29 @@ h2 { margin: 0 0 14px; font: 400 clamp(24px, 3vw, 32px)/1.2 var(--display); }
 </head>
 <body>
 
-<!-- ================= 홈페이지 ================= -->
+<!-- ================= 홈페이지 (PLAN.md 15장) ================= -->
 <div id="view-home" class="home">
+  <header class="top">
+    <div class="top-in">
+      <p class="brand"><img src="assets/mascot.png" alt="" width="1536" height="1024">은계파크자이 작은도서관</p>
+      <nav class="top-links" aria-label="봉사자·관리자"><a href="#open">봉사자</a><a href="#admin">관리자</a></nav>
+    </div>
+    <nav class="menu" aria-label="주 메뉴">
+      <ul>
+        <li><a href="https://knu.nl.go.kr/741838" class="ext" target="_blank" rel="noopener" aria-label="자료검색 (공식 사이트, 새 창)"><svg viewBox="0 0 24 24" fill="none" stroke="#1f4f80" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>자료검색</a></li>
+        <li><a href="#info"><svg viewBox="0 0 24 24" fill="none" stroke="#1f4f80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg>이용안내</a></li>
+        <li><a href="https://knu.nl.go.kr/741838" class="ext" target="_blank" rel="noopener" aria-label="나의도서관 (공식 사이트, 새 창)"><svg viewBox="0 0 24 24" fill="none" stroke="#1f4f80" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>나의도서관</a></li>
+        <li><a href="calendar/"><svg viewBox="0 0 24 24" fill="none" stroke="#1f4f80" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>대출반납일력표</a></li>
+      </ul>
+    </nav>
+  </header>
+
   <main class="wrap">
-    <header class="hero">
-      <p class="lib">은계파크자이 작은도서관</p>
-      <div>
+    <div class="grid">
+      <!-- 1줄: 문패 | 책 찾기 + 바로가기 -->
+      <section class="card hero span-7 row1" aria-label="오늘 여는지">
         <div class="hanger">
-          <svg class="string" viewBox="0 0 100 52" preserveAspectRatio="none" aria-hidden="true"><polyline points="20,54 50,0 80,54" fill="none" stroke="#8a7a62" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+          <svg class="string" viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true"><polyline points="20,50 50,0 80,50" fill="none" stroke="#8a7a62" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
           <span class="nail" aria-hidden="true"></span>
           <div class="sign swing wait" id="sign" role="status" aria-live="polite">
             <h1 id="st-title">확인하고 있어요</h1>
@@ -256,54 +325,75 @@ h2 { margin: 0 0 14px; font: 400 clamp(24px, 3vw, 32px)/1.2 var(--display); }
         </div>
         <p class="note" id="st-note"></p>
         <p class="offline" id="offline" hidden></p>
-        <div class="actions">
-          <a class="btn main" href="calendar/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="21" rx="5" fill="#fff" stroke="#2b2a33" stroke-width="2.5"/><path d="M4 13h24" stroke="#2b2a33" stroke-width="2.5"/><path d="M11 4v6M21 4v6" stroke="#2b2a33" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="19.5" r="2" fill="#e0692b"/><circle cx="20" cy="19.5" r="2" fill="#3a7fc1"/></svg>대출·반납일 보기</a>
-        </div>
-      </div>
-      <img class="mascot" src="assets/mascot.png" alt="" width="690" height="460">
-    </header>
+        <a class="btn main" href="calendar/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="21" rx="5" fill="#fff" stroke="#2b2a33" stroke-width="2.5"/><path d="M4 13h24" stroke="#2b2a33" stroke-width="2.5"/><path d="M11 4v6M21 4v6" stroke="#2b2a33" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="19.5" r="2" fill="#e0692b"/><circle cx="20" cy="19.5" r="2" fill="#3a7fc1"/></svg>대출·반납일 보기</a>
+        <img class="mascot" src="assets/mascot.png" alt="" width="1536" height="1024">
+      </section>
 
-    <section aria-labelledby="h-week" style="--dot:#7cc9a0">
-      <h2 id="h-week">이번 주 여는 날</h2>
-      <ol class="week" id="week"></ol>
-    </section>
+      <section class="card find span-5 row1" aria-labelledby="h-find">
+        <h2 id="h-find">우리 도서관 책 찾기</h2>
+        <!-- 공식 작은도서관 시스템 검색 결과를 새 창으로 열어요 -->
+        <form class="sform" id="find-form" method="post" action="https://knu.nl.go.kr/search/741838" target="_blank" rel="noopener">
+          <input type="hidden" name="searchLib" value="741838">
+          <select name="searchTypeMain" aria-label="자료 종류"><option value="book">도서</option><option value="nonbook">비도서</option><option value="serial">연속간행물</option></select>
+          <input type="search" name="searchWord" id="find-word" maxlength="100" placeholder="책 제목" aria-label="책 제목" aria-describedby="find-hint" enterkeyhint="search">
+          <button type="submit">검색</button>
+        </form>
+        <p class="hint" id="find-hint">국립중앙도서관 작은도서관 시스템에서 검색해요 (새 창)</p>
+        <ul class="quick" aria-label="공식 사이트 바로가기">
+          <li><a href="https://knu.nl.go.kr/741838" target="_blank" rel="noopener" aria-label="대출현황 (공식 사이트, 새 창)"><svg viewBox="0 0 32 32" fill="none" stroke="#1e5c32" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="7" y="4" width="18" height="24" rx="3"/><path d="M11 11h10M11 16h10M11 21h6"/></svg>대출현황</a></li>
+          <li><a href="https://knu.nl.go.kr/741838" target="_blank" rel="noopener" aria-label="희망도서 (공식 사이트, 새 창)"><svg viewBox="0 0 32 32" fill="none" stroke="#8e3d12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 27s-10-6-10-13a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 7-10 13-10 13z"/></svg>희망도서</a></li>
+          <li><a href="https://knu.nl.go.kr/741838" target="_blank" rel="noopener" aria-label="도서예약 (공식 사이트, 새 창)"><svg viewBox="0 0 32 32" fill="none" stroke="#5a3f99" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h14v24l-7-5-7 5z"/></svg>도서예약</a></li>
+          <li><a href="https://knu.nl.go.kr/741838" target="_blank" rel="noopener" aria-label="나의도서관 (공식 사이트, 새 창)"><svg viewBox="0 0 32 32" fill="none" stroke="#8a6a00" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="12" r="5"/><path d="M7 27a9 9 0 0 1 18 0"/></svg>나의도서관</a></li>
+        </ul>
+        <p class="quick-note">공식 사이트가 새 창으로 열려요. 로그인한 뒤 메뉴를 골라 주세요.</p>
+      </section>
 
-    <section aria-labelledby="h-notice" style="--dot:#f5a37a">
-      <h2 id="h-notice">공지사항</h2>
-      <ul class="notices" id="notices"></ul>
-    </section>
+      <!-- 2줄: 새 책 | 이번 달 여는 날 -->
+      <section class="card books span-8" id="books" aria-labelledby="h-books">
+        <h2 id="h-books">새로 들어온 책</h2>
+        <ul class="covers" id="covers"></ul>
+      </section>
 
-    <section id="books" aria-labelledby="h-books" style="--dot:#6fa8e0">
-      <h2 id="h-books">새로 들어온 책</h2>
-      <ul class="shelf" id="shelf"></ul>
-    </section>
+      <section class="card cal span-4" aria-labelledby="h-cal">
+        <h2 id="h-cal">이번 달 여는 날</h2>
+        <ol class="month" id="month"></ol>
+        <div class="legend" aria-hidden="true"><span><i style="background:var(--mint)"></i>여는 날</span><span><i style="background:var(--peach);box-shadow:inset 0 0 0 2px var(--peach-line)"></i>쉬는 날</span><span><i style="outline:3px solid var(--sun);outline-offset:-1px"></i>오늘</span></div>
+        <ul class="upcoming" id="upcoming" aria-label="다가오는 여는 날"></ul>
+      </section>
 
-    <div class="two">
-      <section aria-labelledby="h-prog" style="--dot:#a98be0">
+      <!-- 3줄: 공지 | 프로그램 | 봉사자 -->
+      <section class="card ntc span-4" id="ntc-box" aria-labelledby="h-notice">
+        <h2 id="h-notice">공지사항</h2>
+        <ul class="notices" id="notices"></ul>
+      </section>
+      <section class="card prg span-4" id="prog-box" aria-labelledby="h-prog">
         <h2 id="h-prog">프로그램</h2>
         <ul class="progs" id="programs"></ul>
       </section>
-      <section class="vol" id="vol-box" aria-labelledby="h-vol" hidden>
+      <section class="card vol span-4" id="vol-box" aria-labelledby="h-vol" hidden>
         <h2 id="h-vol">봉사자를 찾아요</h2>
         <p id="vol-text"></p>
         <b id="vol-contact"></b>
       </section>
+
+      <!-- 4줄: 이용안내 -->
+      <section class="card info span-12" id="info" aria-labelledby="h-info">
+        <h2 id="h-info">이용안내</h2>
+        <div class="rule">
+          <div class="pill"><span class="num" id="rule-limit">–</span>한 사람당</div>
+          <div class="pill"><span class="num" id="rule-days">–</span>빌리는 기간</div>
+          <a class="pill" href="calendar/"><span class="num"><svg viewBox="0 0 24 24" fill="none" stroke="#1f4f80" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>반납일은 일력표에서 확인</a>
+        </div>
+        <p class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>경기도 시흥시 은계중앙로 65 커뮤니티센터 1층 · 봉사자들이 함께 운영해요</span></p>
+      </section>
     </div>
-
-    <section aria-labelledby="h-rule" style="--dot:#f2c230">
-      <h2 id="h-rule">대출 규칙</h2>
-      <div class="rule">
-        <div><div class="big" id="rule-limit">–</div>한 사람당</div>
-        <div><div class="big" id="rule-days">–</div>빌리는 기간</div>
-      </div>
-    </section>
-
-    <footer class="foot">
-      <span>은계파크자이 작은도서관 · 봉사자들이 함께 운영해요</span>
-      <a href="#open">봉사자: 열었어요/닫았어요</a>
-      <a href="#admin">관리자</a>
-    </footer>
   </main>
+  <footer class="foot">
+    <span>은계파크자이 작은도서관</span>
+    <a href="https://knu.nl.go.kr/741838" target="_blank" rel="noopener" aria-label="국립중앙도서관 작은도서관 홈페이지 (새 창)">국립중앙도서관 작은도서관 홈페이지 ↗</a>
+    <a href="#open">봉사자: 열었어요/닫았어요</a>
+    <a href="#admin">관리자</a>
+  </footer>
 </div>
 
 <!-- ================= PIN 확인 ================= -->
@@ -380,7 +470,7 @@ h2 { margin: 0 0 14px; font: 400 clamp(24px, 3vw, 32px)/1.2 var(--display); }
 
     <section class="panel">
       <h2>여는 날 일정</h2>
-      <p class="sub">봉사 일정이 정해지면 날짜와 시간을 넣어 주세요. 홈페이지의 "이번 주 여는 날"과 문패에 쓰여요.</p>
+      <p class="sub">봉사 일정이 정해지면 날짜와 시간을 넣어 주세요. 홈페이지의 문패와 "이번 달 여는 날" 달력, 일력표의 이번 주 칸에 쓰여요.</p>
       <form class="form" id="sch-form">
         <div class="field"><label for="sch-date">날짜</label><input type="date" id="sch-date" required></div>
         <fieldset class="field hm-pick"><legend>여는 시각</legend><div><select id="sch-start-h" aria-label="여는 시"></select><select id="sch-start-m" aria-label="여는 분"></select></div></fieldset>
@@ -407,13 +497,28 @@ h2 { margin: 0 0 14px; font: 400 clamp(24px, 3vw, 32px)/1.2 var(--display); }
 
     <section class="panel">
       <h2>새로 들어온 책</h2>
-      <p class="sub">새로 넣은 책이 책꽂이 맨 앞에 꽂혀요.</p>
-      <form class="form" id="book-form">
+      <p class="sub">새로 넣은 책이 홈페이지 맨 앞에 보여요. 책 뒤 바코드의 ISBN을 넣고 <b>찾기</b>를 누르면 제목, 지은이, 표지가 채워져요. ISBN이 없거나 찾지 못하면 제목만 넣어도 돼요.</p>
+      <form class="form" id="isbn-form">
+        <div class="field grow"><label for="book-isbn">ISBN (10자리 또는 13자리)</label><input type="text" id="book-isbn" inputmode="numeric" maxlength="20" placeholder="예: 9788901234567" autocomplete="off"></div>
+        <button class="go" type="submit" id="btn-isbn">찾기</button>
+      </form>
+      <form class="form" id="book-form" style="margin-top:10px">
+        <div class="cover-pick" id="book-cover-box" hidden><img id="book-cover" alt="찾은 책 표지"></div>
         <div class="field grow"><label for="book-title">책 제목</label><input type="text" id="book-title" maxlength="60" required></div>
         <div class="field grow"><label for="book-author">지은이 (선택)</label><input type="text" id="book-author" maxlength="40"></div>
         <button class="go" type="submit">추가</button>
       </form>
       <p class="msg" id="book-msg"></p>
+      <details class="guide" id="key-guide">
+        <summary>ISBN 찾기를 쓰려면 (국립중앙도서관 API 키 넣기)</summary>
+        <ol>
+          <li>국립중앙도서관 홈페이지(nl.go.kr)의 <b>Open API → 인증키 신청</b>에서 <b>ISBN 서지정보</b> 인증키를 받습니다.</li>
+          <li>설정이 저장된 구글 시트에서 <b>확장 프로그램 → Apps Script</b>를 엽니다.</li>
+          <li>왼쪽 <b>프로젝트 설정(톱니바퀴)</b> → 맨 아래 <b>스크립트 속성 → 스크립트 속성 추가</b>를 누릅니다.</li>
+          <li>속성 이름은 <b>NL_API_KEY</b>, 값에는 받은 인증키를 넣고 <b>저장</b>합니다.</li>
+          <li>키는 이 화면이나 다른 사람에게 보내지 말고 스크립트 속성에만 넣어 주세요. 다시 배포하지 않아도 바로 쓰여요.</li>
+        </ol>
+      </details>
       <ul class="items" id="book-list"></ul>
     </section>
 
@@ -517,14 +622,24 @@ const API_URL = "https://script.google.com/macros/s/AKfycbzLqKI-xexFZkcZF00-l3nQ
     off.hidden = online;
     if (!online) setText(off, loadedOnce ? "인터넷 연결이 끊겨 마지막으로 받은 내용을 보여 드려요." : "인터넷에 연결되면 오늘 여는지 알려 드릴게요.");
 
-    // 이번 주 여는 날
-    const week = $("week"); week.textContent = "";
-    L.week(settings, now).forEach((d) => {
-      const li = el("li", "tag " + (d.slots.length ? "on" : "off") + (d.isToday ? " today" : ""));
-      li.append(el("div", "n", d.day), el("div", "w", d.wd));
-      const t = el("div", "t", d.text); t.style.whiteSpace = "pre-line"; li.append(t);
+    // 이번 달 여는 날 (달력 + 다가오는 여는 날 3개)
+    const mon = L.month(settings, now);
+    setText($("h-cal"), `${mon.month}월 여는 날`);
+    const month = $("month"); month.textContent = "";
+    L.WD.forEach((w) => { const h = el("li", "h", w); h.setAttribute("aria-hidden", "true"); month.append(h); });
+    for (let i = 0; i < mon.lead; i++) { const b = el("li", "d"); b.setAttribute("aria-hidden", "true"); month.append(b); }
+    mon.days.forEach((d) => {
+      const li = el("li", "d " + d.kind + (d.isToday ? " today" : ""), d.day);
       li.title = d.label; li.setAttribute("aria-label", d.label);
-      week.append(li);
+      month.append(li);
+    });
+    const up = $("upcoming"); up.textContent = "";
+    const next = L.upcoming(settings, now, 3);
+    if (!next.length) up.append(emptyItem("다음 일정은 곧 알려 드릴게요."));
+    next.forEach((x) => {
+      const li = el("li");
+      li.append(el("span", null, (x.date === now.date ? "오늘 " : "") + mdw(x.date)), el("b", null, `${x.start} – ${x.end}`));
+      up.append(li);
     });
 
     // 공지
@@ -539,15 +654,21 @@ const API_URL = "https://script.google.com/macros/s/AKfycbzLqKI-xexFZkcZF00-l3nQ
       li.append(body); ul.append(li);
     });
 
-    // 책꽂이
-    const shelf = $("shelf"); shelf.textContent = "";
-    if (!settings.home.books.length) shelf.append(emptyItem("새 책을 정리하고 있어요."));
+    // 새로 들어온 책 — 표지가 있으면 그림, 없거나 못 불러오면 색깔 표지
+    const covers = $("covers"); covers.textContent = "";
+    if (!settings.home.books.length) covers.append(emptyItem("새 책을 정리하고 있어요."));
     settings.home.books.forEach((b) => {
-      const cut = (t, n) => (t.length > n ? t.slice(0, n - 1) + "…" : t);
-      const li = el("li", "spine"); li.append(el("span", null, cut(b.title, 12)));
-      if (b.author) li.append(el("small", null, cut(b.author, 8)));
+      const li = el("li", "cover");
+      const box = el("div", "img", b.title); box.setAttribute("aria-hidden", "true");
+      if (/^https:\/\/([a-z0-9-]+\.)*nl\.go\.kr\//i.test(b.cover || "")) {
+        const img = el("img"); img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer";
+        img.onerror = () => img.remove();
+        img.src = b.cover; box.append(img);
+      }
+      li.append(box, el("b", null, b.title));
+      if (b.author) li.append(el("small", null, b.author));
       li.title = b.author ? `${b.title} · ${b.author}` : b.title;
-      shelf.append(li);
+      covers.append(li);
     });
 
     // 프로그램
@@ -563,6 +684,8 @@ const API_URL = "https://script.google.com/macros/s/AKfycbzLqKI-xexFZkcZF00-l3nQ
     // 봉사자 모집
     const v = settings.home.volunteer;
     $("vol-box").hidden = !v.text;
+    // 모집 글이 없으면 공지와 프로그램이 반씩 차지해요.
+    ["ntc-box", "prog-box"].forEach((id) => { $(id).classList.toggle("span-4", !!v.text); $(id).classList.toggle("span-6", !v.text); });
     $("vol-text").textContent = v.text || "";
     $("vol-contact").textContent = v.contact || "";
 
@@ -617,6 +740,11 @@ const API_URL = "https://script.google.com/macros/s/AKfycbzLqKI-xexFZkcZF00-l3nQ
     too_many_attempts: "PIN을 여러 번 틀려 10분 동안 잠겼어요. 잠시 후 다시 해 주세요.",
     bad_time: "닫는 시각을 다시 골라 주세요.",
     unknown_action: "서버가 예전 버전이에요. 관리자 화면의 안내대로 Code.gs를 적용해 주세요.",
+    bad_isbn: "ISBN은 10자리나 13자리 숫자예요. 책 뒤 바코드 아래 숫자를 확인해 주세요.",
+    no_key: "국립중앙도서관 API 키가 아직 없어요. 아래 안내대로 키를 넣기 전까지는 제목을 직접 넣어 주세요.",
+    not_found: "이 ISBN으로 책을 찾지 못했어요. 제목을 직접 넣어 주세요.",
+    lookup_failed: "국립중앙도서관 서버에 연결하지 못했어요. 잠시 후 다시 하거나 제목을 직접 넣어 주세요.",
+    bad_answer: "국립중앙도서관 API가 책 목록 대신 다른 답을 보냈어요. NL_API_KEY에 넣은 키가 맞는지 확인해 주세요.",
     old_server: "서버가 예전 버전이라 저장되지 않았어요. 위 안내대로 Code.gs를 적용해 주세요.",
     network: "저장 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.",
   };
@@ -776,9 +904,13 @@ const API_URL = "https://script.google.com/macros/s/AKfycbzLqKI-xexFZkcZF00-l3nQ
     const old = serverVersion < 2;
     const g = $("guide");
     g.classList.toggle("urgent", old);
-    $("guide-title").textContent = old ? "서버 업데이트가 필요해요 — Code.gs 적용 방법" : "서버 코드(Code.gs) 적용 방법";
+    const behind = !old && serverVersion < 3; // 저장은 되지만 ISBN 찾기가 안 되는 서버
+    g.classList.toggle("behind", behind);
+    $("guide-title").textContent = old ? "서버 업데이트가 필요해요 — Code.gs 적용 방법"
+      : behind ? "새 서버 코드가 있어요 (ISBN 찾기) — Code.gs 적용 방법" : "서버 코드(Code.gs) 적용 방법";
     $("guide-why").textContent = old
       ? "지금 서버는 예전 버전이라 일정, 공지, 새 책 같은 홈페이지 내용을 저장하지 못해요. 아래 순서대로 한 번만 적용해 주세요."
+      : behind ? "지금 서버로도 홈페이지 내용은 저장돼요. 새 책 ISBN 찾기와 표지를 쓰려면 아래 순서대로 한 번 다시 적용해 주세요."
       : "서버 코드를 고친 뒤에는 아래 순서로 다시 배포해야 반영돼요. 웹 앱 주소는 바뀌지 않아요.";
     if (old && !g.dataset.auto) { g.open = true; g.dataset.auto = "1"; }
     if (!old && g.dataset.auto === "1") { g.open = false; g.dataset.auto = "2"; }
@@ -838,12 +970,51 @@ const API_URL = "https://script.google.com/macros/s/AKfycbzLqKI-xexFZkcZF00-l3nQ
     add("notices", { date, title, body }, "ntc-msg", "공지를 올렸어요.")
       .then((ok) => { if (ok) { $("ntc-title").value = ""; $("ntc-body").value = ""; } });
   });
+  // ISBN 찾기 (서버 버전 3). 찾은 표지는 "추가"할 때 함께 저장돼요.
+  let found = null; // { isbn, cover, title } — 제목을 고쳐도 표지는 그대로 써요
+  function setFound(book) {
+    found = book;
+    const box = $("book-cover-box"), img = $("book-cover");
+    box.hidden = !(book && book.cover);
+    if (book && book.cover) { img.referrerPolicy = "no-referrer"; img.onerror = () => { box.hidden = true; }; img.src = book.cover; } else img.removeAttribute("src");
+  }
+  $("isbn-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const isbn = $("book-isbn").value.replace(/[\s-]/g, "").toUpperCase();
+    if (!/^(\d{9}[\dX]|\d{13})$/.test(isbn)) { msg("book-msg", ERR.bad_isbn, false); return; }
+    if (!apiReady) { msg("book-msg", "저장 서버 주소가 설정되지 않았어요.", false); return; }
+    if (serverVersion < 3) { msg("book-msg", "ISBN 찾기는 새 서버 코드가 필요해요. 위 안내대로 Code.gs를 적용해 주세요.", false); $("guide").open = true; return; }
+    msg("book-msg", "찾고 있어요…", true);
+    $("btn-isbn").disabled = true;
+    try {
+      const res = await apiPost({ action: "isbn", pin, isbn });
+      if (!res.ok) {
+        if (res.error === "unknown_action") { serverVersion = 2; renderAdmin(); msg("book-msg", "ISBN 찾기는 새 서버 코드가 필요해요. 위 안내대로 Code.gs를 적용해 주세요.", false); $("guide").open = true; }
+        else msg("book-msg", ERR[res.error] || `찾지 못했어요. (${res.error})`, false);
+        if (res.error === "no_key") $("key-guide").open = true;
+        if (res.error === "wrong_pin") { forget(); setTimeout(route, 1500); }
+        setFound(null);
+        return;
+      }
+      const b = res.book;
+      $("book-title").value = b.title; $("book-author").value = b.author || "";
+      setFound(b);
+      msg("book-msg", b.cover ? "찾았어요. 확인하고 추가를 눌러 주세요." : "찾았어요. 표지는 없어서 색깔 표지로 보여요. 추가를 눌러 주세요.", true);
+    } catch (err) {
+      msg("book-msg", ERR.network, false);
+    } finally {
+      $("btn-isbn").disabled = false;
+    }
+  });
+  $("book-isbn").addEventListener("input", () => setFound(null));
   $("book-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const title = $("book-title").value.trim(), author = $("book-author").value.trim();
     if (!title) return;
-    add("books", { title, author }, "book-msg", `'${title}'을(를) 책꽂이에 꽂았어요.`)
-      .then((ok) => { if (ok) { $("book-title").value = ""; $("book-author").value = ""; } });
+    const item = { title, author };
+    if (found) { item.isbn = found.isbn; item.cover = found.cover || ""; }
+    add("books", item, "book-msg", `'${title}'을(를) 새 책에 넣었어요.`)
+      .then((ok) => { if (ok) { $("book-title").value = ""; $("book-author").value = ""; $("book-isbn").value = ""; setFound(null); } });
   });
   $("prog-form").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -919,6 +1090,15 @@ const API_URL = "https://script.google.com/macros/s/AKfycbzLqKI-xexFZkcZF00-l3nQ
     document.addEventListener("visibilitychange", keepAwake);
     keepAwake();
   }
+
+  // 책 찾기: 빈 검색어는 보내지 않아요. 결과는 공식 사이트 새 창으로 열려요.
+  $("find-form").addEventListener("submit", (e) => {
+    const w = $("find-word");
+    w.value = w.value.trim();
+    const hint = $("find-hint");
+    if (!w.value) { e.preventDefault(); hint.textContent = "찾을 책 제목을 넣어 주세요."; hint.classList.add("err"); w.focus(); return; }
+    hint.textContent = "국립중앙도서관 작은도서관 시스템에서 검색해요 (새 창)"; hint.classList.remove("err");
+  });
 
   window.addEventListener("hashchange", route);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); });
